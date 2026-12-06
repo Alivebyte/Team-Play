@@ -1,0 +1,13 @@
+{
+  "itemGroup.teamplay": "Example Mod Tab",
+  "block.teamplay.example_block": "Example Block",
+  "item.teamplay.example_item": "Example Item",
+
+  "teamplay.configuration.title": "TeamPlay Configs",
+  "teamplay.configuration.section.teamplay.common.toml": "TeamPlay Configs",
+  "teamplay.configuration.section.teamplay.common.toml.title": "TeamPlay Configs",
+  "teamplay.configuration.items": "Item List",
+  "teamplay.configuration.logDirtBlock": "Log Dirt Block",
+  "teamplay.configuration.magicNumberIntroduction": "Magic Number Text",
+  "teamplay.configuration.magicNumber": "Magic Number"
+}
