@@ -1,8 +1,13 @@
 package com.romusbyte.teamplay;
 
+
+import java.util.function.Supplier;
+
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
+import com.romusbyte.teamplay.blocks.ControlPointBlock;
+import com.romusbyte.teamplay.blocks.ControlPointBlockEntity;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -14,7 +19,9 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -53,6 +60,24 @@ public class TeamPlay {
     // Creates a new food item with the id "teamplay:example_id", nutrition 1 and saturation 2
     public static final DeferredItem<Item> EXAMPLE_ITEM = ITEMS.registerSimpleItem("example_item", new Item.Properties().food(new FoodProperties.Builder()
             .alwaysEdible().nutrition(1).saturationModifier(2f).build()));
+    
+    
+    // Create Control Point Block
+    public static final DeferredBlock<ControlPointBlock> CONTROL_POINT_BLOCK = 
+    		BLOCKS.register("control_point_block", () -> new ControlPointBlock(Properties.of().mapColor(MapColor.STONE)));
+    // Create Block Entity Type register
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES =
+    		DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, TeamPlay.MODID);
+    
+    public static final Supplier<BlockEntityType<ControlPointBlockEntity>> CONTROL_POINT_ENTITY = BLOCK_ENTITY_TYPES.register("control_point",
+    		() -> BlockEntityType.Builder.of(
+    		ControlPointBlockEntity::new, 
+    		CONTROL_POINT_BLOCK.get()
+    		)
+    		.build(null)
+    ); 
+    
+    public static final DeferredItem<BlockItem> CONTROL_POINT_ITEM = ITEMS.registerSimpleBlockItem(CONTROL_POINT_BLOCK);
 
     // Creates a creative tab with the id "teamplay:example_tab" for the example item, that is placed after the combat tab
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder()
@@ -60,9 +85,13 @@ public class TeamPlay {
             .withTabsBefore(CreativeModeTabs.COMBAT)
             .icon(() -> EXAMPLE_ITEM.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
-                output.accept(EXAMPLE_ITEM.get());// Add the example item to the tab. For your own tabs, this method is preferred over the event
+                output.accept(EXAMPLE_ITEM.get()); // Add the example item to the tab. For your own tabs, this method is preferred over the event
+                output.accept(CONTROL_POINT_ITEM.get());
             }).build());
-
+    
+    
+   
+    
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public TeamPlay(IEventBus modEventBus, ModContainer modContainer) {
@@ -71,10 +100,14 @@ public class TeamPlay {
 
         // Register the Deferred Register to the mod event bus so blocks get registered
         BLOCKS.register(modEventBus);
+        
+        BLOCK_ENTITY_TYPES.register(modEventBus);
         // Register the Deferred Register to the mod event bus so items get registered
         ITEMS.register(modEventBus);
         // Register the Deferred Register to the mod event bus so tabs get registered
         CREATIVE_MODE_TABS.register(modEventBus);
+        
+        
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (TeamPlay) to respond directly to events.

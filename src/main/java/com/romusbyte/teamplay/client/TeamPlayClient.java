@@ -1,4 +1,6 @@
-package com.romusbyte.teamplay;
+package com.romusbyte.teamplay.client;
+
+import com.romusbyte.teamplay.TeamPlay;
 
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
