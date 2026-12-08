@@ -64,7 +64,7 @@ public class TeamPlay {
     
     // Create Control Point Block
     public static final DeferredBlock<ControlPointBlock> CONTROL_POINT_BLOCK = 
-    		BLOCKS.register("control_point_block", () -> new ControlPointBlock(Properties.of().mapColor(MapColor.STONE)));
+    		BLOCKS.register("control_point_block", () -> new ControlPointBlock(Properties.of().mapColor(MapColor.STONE).noCollission().noOcclusion()));
     // Create Block Entity Type register
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES =
     		DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, TeamPlay.MODID);
@@ -78,12 +78,14 @@ public class TeamPlay {
     ); 
     
     public static final DeferredItem<BlockItem> CONTROL_POINT_ITEM = ITEMS.registerSimpleBlockItem(CONTROL_POINT_BLOCK);
+    
+    public static final DeferredItem<Item> CREATIVE_TAB_ICON = ITEMS.registerSimpleItem("teamplay_icon", new Item.Properties());
 
     // Creates a creative tab with the id "teamplay:example_tab" for the example item, that is placed after the combat tab
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder()
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MOD_TAB = CREATIVE_MODE_TABS.register("teamplay_tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.teamplay")) //The language key for the title of your CreativeModeTab
             .withTabsBefore(CreativeModeTabs.COMBAT)
-            .icon(() -> EXAMPLE_ITEM.get().getDefaultInstance())
+            .icon(() -> CREATIVE_TAB_ICON.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
                 output.accept(EXAMPLE_ITEM.get()); // Add the example item to the tab. For your own tabs, this method is preferred over the event
                 output.accept(CONTROL_POINT_ITEM.get());
