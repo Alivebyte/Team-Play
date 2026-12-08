@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "teamplay:block/control_point_block" }
+  }
+}
